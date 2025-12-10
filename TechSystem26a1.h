@@ -14,13 +14,12 @@
 #define TechSystem26WINTER_WET1_H_
 
 #include "wet1util.h"
+#include "AVL.h"
 
 class TechSystem {
 private:
-    //
-    // Here you may add anything you want
-    //
-    
+
+};
 public:
     // <DO-NOT-MODIFY> {
     TechSystem();
