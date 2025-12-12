@@ -1,5 +1,4 @@
 
-
 class student{
 private:
   int studentID;

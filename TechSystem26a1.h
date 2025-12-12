@@ -2,13 +2,13 @@
 // 234218 Data Structures 1.
 // Semester: 2026A (Winter).
 // Wet Exercise #1.
-// 
+//
 // The following header file contains all methods we expect you to implement.
 // You MAY add private methods and fields of your own.
 // DO NOT erase or modify the signatures of the public methods.
 // DO NOT modify the preprocessors in this file.
 // DO NOT use the preprocessors in your other code files.
-// 
+//
 
 #ifndef TechSystem26WINTER_WET1_H_
 #define TechSystem26WINTER_WET1_H_
@@ -22,7 +22,7 @@ class TechSystem {
 private:
     AVL<student> students;
     AVL<course> courses;
-int currentPoints;
+    int currentPoints;
 
 
 
@@ -45,7 +45,7 @@ public:
     StatusType completeCourse(int studentId, int courseId);
 
     StatusType awardAcademicPoints(int points);
-                    
+
     output_t<int> getStudentPoints(int studentId);
 
     // } </DO-NOT-MODIFY>
