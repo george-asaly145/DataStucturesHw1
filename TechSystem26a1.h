@@ -1,4 +1,4 @@
-// 
+//
 // 234218 Data Structures 1.
 // Semester: 2026A (Winter).
 // Wet Exercise #1.
@@ -15,11 +15,17 @@
 
 #include "wet1util.h"
 #include "AVL.h"
+#include "student.h"
+#include "course.h"
 
 class TechSystem {
 private:
+    AVL<student> students;
+    AVL<course> courses;
+int currentPoints;
 
-};
+
+
 public:
     // <DO-NOT-MODIFY> {
     TechSystem();

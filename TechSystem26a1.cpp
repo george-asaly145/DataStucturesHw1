@@ -3,12 +3,7 @@
 
 #include "TechSystem26a1.h"
 
-
-TechSystem::TechSystem()
-{
-
-    
-}
+TechSystem::TechSystem():students(),courses(),currentPoints(0){}
 
 TechSystem::~TechSystem()
 {
@@ -17,11 +12,25 @@ TechSystem::~TechSystem()
 
 StatusType TechSystem::addStudent(int studentId)
 {
-    return StatusType::FAILURE;
+  if(studentId <= 0){
+        return StatusType::INVALID_INPUT;
+
+  }
+  student toAdd(studentId,currentPoints);
+  if(students.find(toAdd)){
+        return StatusType::FAILURE;
+    }
+try{
+    students.insert(toAdd);
+} catch (...) {
+        return StatusType::ALLOCATION_ERROR;
+}
+    return StatusType::SUCCESS;
 }
 
 StatusType TechSystem::removeStudent(int studentId)
 {
+
     return StatusType::FAILURE;
 }
 

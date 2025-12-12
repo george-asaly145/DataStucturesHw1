@@ -40,8 +40,6 @@ public:
             currNode->right = insert(data,currNode->right);
         }else if(data < currNode.data) {
             currNode->left = insert(data,currNode->left);
-        }else {
-            throw std::invalid_argument("");
         }
         update(currNode);
         if(balanceFactor(currNode) == 2 && balanceFactor(currNode->left) >= 0) {
@@ -173,5 +171,21 @@ public:
         return C;
 
 
+    }
+    const T* find(const T& key) const {
+        return findHelper(root, key);
+    }
+
+
+    T* findHelper(Node* node, const T& key) const {
+        if (!node) return nullptr;
+
+        if (key < node->data)
+            return findHelper(node->left, key);
+
+        if (node->data < key)
+            return findHelper(node->right, key);
+
+        return &(node->data);
     }
 };
