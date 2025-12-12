@@ -1,0 +1,3 @@
+C:/Users/georg/Downloads/DS_wet1_winter_2026/DataStucturesHw1/cmake-build-debug/CMakeFiles/DataStucturesHw1.dir
+C:/Users/georg/Downloads/DS_wet1_winter_2026/DataStucturesHw1/cmake-build-debug/CMakeFiles/edit_cache.dir
+C:/Users/georg/Downloads/DS_wet1_winter_2026/DataStucturesHw1/cmake-build-debug/CMakeFiles/rebuild_cache.dir
