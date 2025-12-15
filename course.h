@@ -18,4 +18,12 @@ public:
     bool operator==(const course& other) const {
         return this->courseID == other.courseID;
     }
+    bool isStudentEnrolled(int studentId)  {
+        student key(studentId, 0);
+        return students.find(key) != nullptr;
+    }
+
+    void enrollStudent(const student& s) {
+        students.insert(s);
+    }
 };
