@@ -1,14 +1,15 @@
     #include <stdexcept>
 
-    template <typename T>
+    template <typename K,typename T>
     class AVL {
         struct Node {
+            K key;
             T data;
             Node* left;
             Node* right;
             int left_height;
             int right_height;
-            Node(T data):data(data),left(nullptr),right(nullptr)
+            Node(const K& k, const T& d):key(k),data(d),left(nullptr),right(nullptr)
             ,left_height(0),right_height(0){}
 
         };
@@ -31,15 +32,15 @@
             n->right_height = height(n->right);
         }
 
-        Node* insert(T data,Node* currNode) {
+        Node* insert(T data,K key,Node* currNode) {
             if (currNode == nullptr) {
-               return new Node(data);
+               return new Node(key,data);
 
             }
-            if(data > currNode->data) {
-                currNode->right = insert(data,currNode->right);
-            }else if(data < currNode->data) {
-                currNode->left = insert(data,currNode->left);
+            if(key > currNode->key) {
+                currNode->right = insert(data,key,currNode->right);
+            }else if(key < currNode->key) {
+                currNode->left = insert(data,key,currNode->left);
             }
             update(currNode);
             if(balanceFactor(currNode) == 2 && balanceFactor(currNode->left) >= 0) {
@@ -56,19 +57,19 @@
             }
             return currNode;
         }
-        void insert(T data) {
-            root = insert(data, root);
+        void insert(K key,T data) {
+            root = insert(data,key, root);
         }
-        Node* remove(T data,Node* currNode) {
+        Node* remove(K key,Node* currNode) {
             if (currNode == nullptr)
                 return nullptr;
 
 
 
-            if(data > currNode->data) {
-                currNode->right = remove(data,currNode->right);
-            }else if(data < currNode->data) {
-                currNode->left = remove(data,currNode->left);
+            if(key > currNode->key) {
+                currNode->right = remove(key,currNode->right);
+            }else if(key < currNode->key) {
+                currNode->left = remove(key,currNode->left);
 
             }else {
                 if (!currNode->left && !currNode->right) {
@@ -89,8 +90,9 @@
                 while (successor->left)
                     successor = successor->left;
 
+                currNode->key  = successor->key;
                 currNode->data = successor->data;
-                currNode->right = remove(successor->data, currNode->right);
+                currNode->right = remove(successor->key, currNode->right);
             }
             update(currNode);
                 if(balanceFactor(currNode) == 2 && balanceFactor(currNode->left) >= 0) {
@@ -110,8 +112,8 @@
 
             return currNode;
         }
-        void remove(T data) {
-            root = remove(data, root);
+        void remove(K key) {
+            root = remove(key, root);
 
         }
         Node* LL(Node* head) {
@@ -172,32 +174,32 @@
 
 
         }
-         T* find(const T& key)  {
+         T* find(const K& key)  {
             return findHelper(root, key);
         }
-      const  T* find(const T& key) const {
+      const  T* find(const K& key) const {
             return findHelper(root, key);
         }
 
 
-         T* findHelper(const Node* node, const T& key)  {
+         T* findHelper(const Node* node, const K& key)  {
             if (!node) return nullptr;
 
-            if (key < node->data)
+            if (key < node->key)
                 return findHelper(node->left, key);
 
-            if (node->data < key)
+            if (node->key < key)
                 return findHelper(node->right, key);
 
             return &(node->data);
         }
-        const T* findHelper(const Node* node, const T& key) const {
+        const T* findHelper(const Node* node, const K& key) const {
             if (!node) return nullptr;
 
-            if (key < node->data)
+            if (key < node->key)
                 return findHelper(node->left, key);
 
-            if (node->data < key)
+            if (node->key < key)
                 return findHelper(node->right, key);
 
             return &node->data;

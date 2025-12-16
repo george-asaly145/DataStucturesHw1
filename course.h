@@ -2,28 +2,25 @@
 
 class course{
 private:
-    int courseID;
     int points;
-    AVL<student> students;
+    AVL<int,student*> students;
 public:
-    course(int courseID,int points):courseID(courseID),points(points),students(){}
+    course(int points):points(points){}
 
 
-    bool operator<(const course& other) const {
-        return this->courseID < other.courseID;
-    }
-    bool operator>(const course& other) const {
-        return this->courseID > other.courseID;
-    }
-    bool operator==(const course& other) const {
-        return this->courseID == other.courseID;
-    }
+
     bool isStudentEnrolled(int studentId)  {
-        student key(studentId, 0);
-        return students.find(key) != nullptr;
+        return students.find(studentId) != nullptr;
     }
 
-    void enrollStudent(const student& s) {
-        students.insert(s);
+    void enrollStudent(int studentId, student* student) {
+        students.insert(studentId,student);
+    }
+    void removeStudent(int studentId) {
+        students.remove(studentId);
+    }
+
+    int getPoints() const {
+        return points;
     }
 };
