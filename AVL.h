@@ -177,9 +177,7 @@
          T* find(const K& key)  {
             return findHelper(root, key);
         }
-      const  T* find(const K& key) const {
-            return findHelper(root, key);
-        }
+
 
 
          T* findHelper(const Node* node, const K& key)  {
@@ -191,17 +189,8 @@
             if (node->key < key)
                 return findHelper(node->right, key);
 
-            return &(node->data);
+             return &(node->data);
         }
-        const T* findHelper(const Node* node, const K& key) const {
-            if (!node) return nullptr;
 
-            if (key < node->key)
-                return findHelper(node->left, key);
 
-            if (node->key < key)
-                return findHelper(node->right, key);
-
-            return &node->data;
-        }
     };

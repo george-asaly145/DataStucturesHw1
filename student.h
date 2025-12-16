@@ -1,8 +1,9 @@
 
 class student{
 private:
-  int points;
   int pointsWhenJoined;
+  int points;
+
 public:
   student(int pointsWhenJoined):pointsWhenJoined(pointsWhenJoined),points(pointsWhenJoined){}
 int getPoints() const{
