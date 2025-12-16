@@ -20,11 +20,9 @@
 
 class TechSystem {
 private:
-    AVL<int,student> students;
-    AVL<int,course> courses;
+    AVL<int, student*> students;
+    AVL<int, course*> courses;
     int currentPoints;
-
-
 
 public:
     // <DO-NOT-MODIFY> {

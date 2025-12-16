@@ -3,149 +3,184 @@
 
 #include "TechSystem26a1.h"
 
-#include <algorithm>
 
-TechSystem::TechSystem():students(),courses(),currentPoints(0){}
-
-TechSystem::~TechSystem(){}
-
-StatusType TechSystem::addStudent(int studentId){
-  if(studentId <= 0){
-		return StatusType::INVALID_INPUT;
-
-  }
-  student toAdd(currentPoints);
-  if(students.find(studentId)!= nullptr){
-		return StatusType::FAILURE;
-	}
-try{
-	students.insert(studentId,toAdd);
-} catch (...) {
-		return StatusType::ALLOCATION_ERROR;
+TechSystem::TechSystem(): students(), courses(), currentPoints(0) {
 }
-	return StatusType::SUCCESS;
+
+TechSystem::~TechSystem() {
+    while (!students.isEmpty()) {
+        int id = students.getRootKey();
+        student *s = *students.find(id);
+        students.remove(id);
+        delete s;
+    }
+    while (!courses.isEmpty()) {
+        int id = courses.getRootKey();
+        course *c = *courses.find(id);
+        courses.remove(id);
+        delete c;
+    }
+}
+
+StatusType TechSystem::addStudent(int studentId) {
+    if (studentId <= 0) {
+        return StatusType::INVALID_INPUT;
+    }
+
+    if (students.find(studentId) != nullptr) {
+        return StatusType::FAILURE;
+    }
+    student *toAdd = nullptr;
+    try {
+        toAdd = new student(currentPoints);
+        students.insert(studentId, toAdd);
+    } catch (...) {
+        delete toAdd;
+        return StatusType::ALLOCATION_ERROR;
+    }
+    return StatusType::SUCCESS;
 }
 
 StatusType TechSystem::removeStudent(int studentId) {
-	if (studentId <= 0) {
-		return StatusType::INVALID_INPUT;
-	}
+    if (studentId <= 0) {
+        return StatusType::INVALID_INPUT;
+    }
 
-	student* s = students.find(studentId);
+    student **s = students.find(studentId);
 
-	if (!s) {
-		return StatusType::FAILURE;
-	}
-
-	students.remove(studentId);
-	return StatusType::SUCCESS;
+    if (!s) {
+        return StatusType::FAILURE;
+    }
+    student *removedS = *s;
+    if (removedS->isEnrolled()) {
+        return StatusType::FAILURE;
+    }
+    students.remove(studentId);
+    delete removedS;
+    return StatusType::SUCCESS;
 }
 
 StatusType TechSystem::addCourse(int courseId, int points) {
-	if (courseId <= 0 || points <= 0) {
-		return StatusType::INVALID_INPUT;
-	}
+    if (courseId <= 0 || points <= 0) {
+        return StatusType::INVALID_INPUT;
+    }
 
-	course toAdd( points);
+    if (courses.find(courseId) != nullptr) {
+        return StatusType::FAILURE;
+    }
+    course *toAdd = nullptr;
 
-	if (courses.find(courseId) != nullptr) {
-		return StatusType::FAILURE;
-	}
+    try {
+        toAdd = new course(points);
+        courses.insert(courseId, toAdd);
+    } catch (...) {
+        delete toAdd;
+        return StatusType::ALLOCATION_ERROR;
+    }
 
-	try {
-		courses.insert(courseId,toAdd);
-	} catch (...) {
-		return StatusType::ALLOCATION_ERROR;
-	}
-
-	return StatusType::SUCCESS;
+    return StatusType::SUCCESS;
 }
 
 
 StatusType TechSystem::removeCourse(int courseId) {
-	if (courseId <= 0) {
-		return StatusType::INVALID_INPUT;
-	}
+    if (courseId <= 0) {
+        return StatusType::INVALID_INPUT;
+    }
+    course **c = courses.find(courseId);
 
+    if (!c) {
+        return StatusType::FAILURE;
+    }
 
-	if (courses.find(courseId) == nullptr) {
-		return StatusType::FAILURE;
-	}
-
-	courses.remove(courseId);
-	return StatusType::SUCCESS;
+    course *removedC = *c;
+    if (removedC->hasStudents()) {
+        return StatusType::FAILURE;
+    }
+    courses.remove(courseId);
+    delete removedC;
+    return StatusType::SUCCESS;
 }
 
 
 StatusType TechSystem::enrollStudent(int studentId, int courseId) {
-	if (studentId <= 0 || courseId <= 0) {
-		return StatusType::INVALID_INPUT;
-	}
+    if (studentId <= 0 || courseId <= 0) {
+        return StatusType::INVALID_INPUT;
+    }
 
 
+    student **s = students.find(studentId);
+    course **c = courses.find(courseId);
 
-	student* s = students.find(studentId);
-	course*  c = courses.find(courseId);
+    if (!s || !c) {
+        return StatusType::FAILURE;
+    }
 
-	if (!s || !c) {
-		return StatusType::FAILURE;
-	}
+    student *enrolledS = *s;
+    course *enrolledC = *c;
 
-	if (c->isStudentEnrolled(studentId)) {
-		return StatusType::FAILURE;
-	}
+    if (enrolledC->isStudentEnrolled(studentId)) {
+        return StatusType::FAILURE;
+    }
 
-	try {
-		c->enrollStudent(studentId,s);
-	} catch (...) {
-		return StatusType::ALLOCATION_ERROR;
-	}
+    try {
+        enrolledC->enrollStudent(studentId, enrolledS);
+        enrolledS->addEnroll();
+    } catch (...) {
+        return StatusType::ALLOCATION_ERROR;
+    }
 
-	return StatusType::SUCCESS;
+    return StatusType::SUCCESS;
 }
 
 
 StatusType TechSystem::completeCourse(int studentId, int courseId) {
-	if (studentId <= 0 || courseId <= 0) {
-		return StatusType::INVALID_INPUT;
-	}
+    if (studentId <= 0 || courseId <= 0) {
+        return StatusType::INVALID_INPUT;
+    }
 
 
+    student **s = students.find(studentId);
+    course **c = courses.find(courseId);
 
-	student* s = students.find(studentId);
-	course*  c = courses.find(courseId);
+    if (!s || !c) {
+        return StatusType::FAILURE;
+    }
 
-	if (!s || !c) {
-		return StatusType::FAILURE;
-	}
+    student *completedS = *s;
+    course *completedC = *c;
 
-	if (!c->isStudentEnrolled(studentId)) {
-		return StatusType::FAILURE;
-	}
+    if (!completedC->isStudentEnrolled(studentId)) {
+        return StatusType::FAILURE;
+    }
 
-	try {
-		c->removeStudent(studentId);
+    try {
+        completedC->removeStudent(studentId);
+        completedS->removeEnroll();
+        completedS->addPoints(completedC->getPoints());
+    } catch (...) {
+        return StatusType::ALLOCATION_ERROR;
+    }
 
-		s->addPoints(c->getPoints());
-	} catch (...) {
-		return StatusType::ALLOCATION_ERROR;
-	}
-
-	return StatusType::SUCCESS;
+    return StatusType::SUCCESS;
 }
 
 
 StatusType TechSystem::awardAcademicPoints(int points) {
-	if(points <= 0)
-		return StatusType::INVALID_INPUT;
-	currentPoints+=points;
-	return StatusType::SUCCESS;
-
+    if (points <= 0)
+        return StatusType::INVALID_INPUT;
+    currentPoints += points;
+    return StatusType::SUCCESS;
 }
 
 
 output_t<int> TechSystem::getStudentPoints(int studentId) {
-	if(studentId <= 0)
-		return StatusType::INVALID_INPUT;
-	return students.find(studentId)->getPoints();
+    if (studentId <= 0)
+        return StatusType::INVALID_INPUT;
+    student **s = students.find(studentId);
+    if (!s) {
+        return StatusType::FAILURE;
+    }
+    student *wantedS = *s;
+    return wantedS->getPointsFromCourses() + (
+               currentPoints - wantedS->getPointsWhenJoined());
 }
