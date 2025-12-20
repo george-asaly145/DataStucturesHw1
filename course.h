@@ -15,8 +15,17 @@ public:
         return enrolledCounter > 0;
     }
 
+
     bool isStudentEnrolled(int studentId) {
         return students.find(studentId) != nullptr;
+    }
+
+    student *getStudentIfEnrolled(int studentId) {
+        student **p = students.find(studentId);
+        if (p == nullptr) {
+            return nullptr;
+        }
+        return *p;
     }
 
     void enrollStudent(int studentId, student *student) {

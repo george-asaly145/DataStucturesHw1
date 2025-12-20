@@ -138,18 +138,15 @@ StatusType TechSystem::completeCourse(int studentId, int courseId) {
         return StatusType::INVALID_INPUT;
     }
 
-
-    student **s = students.find(studentId);
     course **c = courses.find(courseId);
 
-    if (!s || !c) {
+    if (!c) {
         return StatusType::FAILURE;
     }
 
-    student *completedS = *s;
     course *completedC = *c;
-
-    if (!completedC->isStudentEnrolled(studentId)) {
+    student* completedS = completedC->getStudentIfEnrolled(studentId);
+    if (!completedS) {
         return StatusType::FAILURE;
     }
 

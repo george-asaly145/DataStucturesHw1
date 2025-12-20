@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/mnt/c/users/user/desktop/mevni/mevni1/DataStucturesHw1/build/_deps/technion_utils-subbuild/CMakeFiles/technion_utils-populate"
+		},
+		{
+			"file" : "/mnt/c/users/user/desktop/mevni/mevni1/DataStucturesHw1/build/_deps/technion_utils-subbuild/CMakeFiles/technion_utils-populate.rule"
+		},
+		{
+			"file" : "/mnt/c/users/user/desktop/mevni/mevni1/DataStucturesHw1/build/_deps/technion_utils-subbuild/CMakeFiles/technion_utils-populate-complete.rule"
+		},
+		{
+			"file" : "/mnt/c/users/user/desktop/mevni/mevni1/DataStucturesHw1/build/_deps/technion_utils-subbuild/technion_utils-populate-prefix/src/technion_utils-populate-stamp/technion_utils-populate-build.rule"
+		},
+		{
+			"file" : "/mnt/c/users/user/desktop/mevni/mevni1/DataStucturesHw1/build/_deps/technion_utils-subbuild/technion_utils-populate-prefix/src/technion_utils-populate-stamp/technion_utils-populate-configure.rule"
+		},
+		{
+			"file" : "/mnt/c/users/user/desktop/mevni/mevni1/DataStucturesHw1/build/_deps/technion_utils-subbuild/technion_utils-populate-prefix/src/technion_utils-populate-stamp/technion_utils-populate-download.rule"
+		},
+		{
+			"file" : "/mnt/c/users/user/desktop/mevni/mevni1/DataStucturesHw1/build/_deps/technion_utils-subbuild/technion_utils-populate-prefix/src/technion_utils-populate-stamp/technion_utils-populate-install.rule"
+		},
+		{
+			"file" : "/mnt/c/users/user/desktop/mevni/mevni1/DataStucturesHw1/build/_deps/technion_utils-subbuild/technion_utils-populate-prefix/src/technion_utils-populate-stamp/technion_utils-populate-mkdir.rule"
+		},
+		{
+			"file" : "/mnt/c/users/user/desktop/mevni/mevni1/DataStucturesHw1/build/_deps/technion_utils-subbuild/technion_utils-populate-prefix/src/technion_utils-populate-stamp/technion_utils-populate-patch.rule"
+		},
+		{
+			"file" : "/mnt/c/users/user/desktop/mevni/mevni1/DataStucturesHw1/build/_deps/technion_utils-subbuild/technion_utils-populate-prefix/src/technion_utils-populate-stamp/technion_utils-populate-test.rule"
+		},
+		{
+			"file" : "/mnt/c/users/user/desktop/mevni/mevni1/DataStucturesHw1/build/_deps/technion_utils-subbuild/technion_utils-populate-prefix/src/technion_utils-populate-stamp/technion_utils-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"technion_utils-populate"
+		],
+		"name" : "technion_utils-populate"
+	}
+}
