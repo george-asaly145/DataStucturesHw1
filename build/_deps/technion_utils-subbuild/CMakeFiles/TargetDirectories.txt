@@ -1,3 +1,0 @@
-/mnt/c/users/user/desktop/mevni/mevni1/DataStucturesHw1/build/_deps/technion_utils-subbuild/CMakeFiles/technion_utils-populate.dir
-/mnt/c/users/user/desktop/mevni/mevni1/DataStucturesHw1/build/_deps/technion_utils-subbuild/CMakeFiles/edit_cache.dir
-/mnt/c/users/user/desktop/mevni/mevni1/DataStucturesHw1/build/_deps/technion_utils-subbuild/CMakeFiles/rebuild_cache.dir

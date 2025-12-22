@@ -1,0 +1,11 @@
+build/
+build_asan/
+cmake-build-debug/
+**/_deps/
+*.o
+*.a
+*.so
+*.out
+
+.idea/
+

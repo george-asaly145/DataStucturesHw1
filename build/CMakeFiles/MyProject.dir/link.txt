@@ -1,1 +1,0 @@
-/usr/bin/c++ -g CMakeFiles/MyProject.dir/main26a1.cpp.o -o MyProject  libstudent_lib.a 

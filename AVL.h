@@ -1,6 +1,7 @@
 #ifndef AVL_H
 #define AVL_H
 #include <stdexcept>
+
 template<typename K, typename T>
 class AVL {
     struct Node {
@@ -217,12 +218,27 @@ public:
         delete rootNode;
     }
 
-    bool isEmpty() const{
+    bool isEmpty() const {
         return root == nullptr;
     }
 
-    K getRootKey() const{
+    K getRootKey() const {
         return root->key;
+    }
+
+    void deleteData() {
+        deleteDataHelper(root);
+        root = nullptr;
+    }
+
+    void deleteDataHelper(Node *curr) {
+        if (!curr) {
+            return;
+        }
+        deleteDataHelper(curr->left);
+        deleteDataHelper(curr->right);
+        delete curr->data;
+        delete curr;
     }
 };
 #endif

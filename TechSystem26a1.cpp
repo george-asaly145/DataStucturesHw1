@@ -8,18 +8,8 @@ TechSystem::TechSystem(): students(), courses(), currentPoints(0) {
 }
 
 TechSystem::~TechSystem() {
-    while (!students.isEmpty()) {
-        int id = students.getRootKey();
-        student *s = *students.find(id);
-        students.remove(id);
-        delete s;
-    }
-    while (!courses.isEmpty()) {
-        int id = courses.getRootKey();
-        course *c = *courses.find(id);
-        courses.remove(id);
-        delete c;
-    }
+    courses.deleteData();
+    students.deleteData();
 }
 
 StatusType TechSystem::addStudent(int studentId) {
@@ -145,7 +135,7 @@ StatusType TechSystem::completeCourse(int studentId, int courseId) {
     }
 
     course *completedC = *c;
-    student* completedS = completedC->getStudentIfEnrolled(studentId);
+    student *completedS = completedC->getStudentIfEnrolled(studentId);
     if (!completedS) {
         return StatusType::FAILURE;
     }

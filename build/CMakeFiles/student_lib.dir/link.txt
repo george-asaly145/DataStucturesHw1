@@ -1,2 +1,0 @@
-/usr/bin/ar qc libstudent_lib.a CMakeFiles/student_lib.dir/TechSystem26a1.cpp.o
-/usr/bin/ranlib libstudent_lib.a
